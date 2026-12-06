@@ -1,5 +1,53 @@
 [
   {
+    "id": "p58",
+    "category": "residential",
+    "badge": {
+      "fr": "Résidentiel",
+      "en": "Residential",
+      "ar": "سكني"
+    },
+    "title": {
+      "fr": "Salle de bain bordeaux & marbre",
+      "en": "Burgundy & marble bathroom",
+      "ar": "حمّام باللون العنّابي والرخام"
+    },
+    "short": {
+      "fr": "Carrelage bordeaux, marbre veiné et éclairage chaud autour d’une baignoire îlot.",
+      "en": "Burgundy tile, veined marble and warm lighting frame a freestanding bathtub.",
+      "ar": "بلاط عنّابي ورخام معرّق وإضاءة دافئة تحيط بحوض استحمام مستقل."
+    },
+    "type": {
+      "fr": "Salle de bain résidentielle",
+      "en": "Residential bathroom",
+      "ar": "حمّام سكني"
+    },
+    "role": {
+      "fr": "Visualisation 3D",
+      "en": "3D visualization",
+      "ar": "تصوّر ثلاثي الأبعاد"
+    },
+    "tools": "—",
+    "deliverables": "4 rendus 3D",
+    "tags": [
+      "Salle de bain",
+      "Bordeaux",
+      "Marbre",
+      "Visualisation 3D"
+    ],
+    "desc": {
+      "fr": "Le carrelage bordeaux brillant contraste avec le marbre clair aux veines rouges. La baignoire îlot blanche se détache de cette palette, tandis que les lignes lumineuses verticales soulignent les miroirs et le mobilier en bois. Les quatre perspectives montrent la baignoire, la vasque et les niches intégrées.",
+      "en": "Glossy burgundy tile contrasts with pale marble threaded with red veins. The white freestanding tub stands out against the palette, while vertical strips of warm light frame the mirrors and wood cabinetry. Four views show the tub, the vanity and the recessed niches.",
+      "ar": "يتباين البلاط العنّابي اللامع مع الرخام الفاتح ذي العروق الحمراء. ويبرز حوض الاستحمام الأبيض المستقل وسط هذه الألوان، بينما تحدّد خطوط الإضاءة العمودية المرايا والخزائن الخشبية. وتُظهر اللقطات الأربع حوض الاستحمام والمغسلة والتجاويف المدمجة."
+    },
+    "images": [
+      "projects/bordeaux-1.webp",
+      "projects/bordeaux-2.webp",
+      "projects/bordeaux-3.webp",
+      "projects/bordeaux-4.webp"
+    ]
+  },
+  {
   "id": "p57",
   "category": "office",
   "badge": {
