@@ -1,5 +1,60 @@
 [
   {
+    "id": "p60",
+    "category": "showroom",
+    "badge": {
+      "fr": "Showroom",
+      "en": "Showroom",
+      "ar": "صالة عرض"
+    },
+    "title": {
+      "fr": "Showroom & bureaux face à l’Atlantique",
+      "en": "Atlantic-facing showroom & offices",
+      "ar": "صالة عرض ومكاتب بإطلالة على الأطلسي"
+    },
+    "short": {
+      "fr": "Face à l’Atlantique, un showroom de bien-être et des bureaux réunis par une palette de bois, de marbre et de cuivre.",
+      "en": "An ocean-facing wellness showroom and offices tied together by wood, marble and copper accents.",
+      "ar": "صالة عرض لمنتجات الراحة ومكاتب تطل على المحيط، تجمعها لمسات من الخشب والرخام والنحاس."
+    },
+    "type": {
+      "fr": "Showroom & bureaux",
+      "en": "Showroom & offices",
+      "ar": "صالة عرض ومكاتب"
+    },
+    "role": {
+      "fr": "Visualisation 3D",
+      "en": "3D visualization",
+      "ar": "تصوير معماري ثلاثي الأبعاد"
+    },
+    "tools": "—",
+    "tags": [
+      "Showroom",
+      "Bureaux",
+      "Accueil",
+      "Rendu 3D"
+    ],
+    "desc": {
+      "fr": "Le projet réunit un showroom de fauteuils de massage, un espace d’attente, une réception, des bureaux et une kitchenette. Les baies vitrées ouvrent les espaces sur l’Atlantique. Les lignes d’éclairage intégrées, les cloisons vitrées et les accents cuivrés relient l’ensemble, du comptoir d’accueil aux plateformes de présentation.",
+      "en": "The project brings together a massage-chair showroom, waiting lounge, reception, offices and a kitchenette. Floor-to-ceiling glazing opens the interiors to the Atlantic, while integrated lighting, glass partitions and copper accents connect the spaces from the reception desk to the display platforms.",
+      "ar": "يجمع المشروع بين صالة لعرض كراسي التدليك، ومنطقة انتظار، واستقبال، ومكاتب، ومطبخ صغير. تفتح الواجهات الزجاجية المساحات على المحيط الأطلسي، فيما تربط الإضاءة المدمجة والفواصل الزجاجية واللمسات النحاسية بين مكتب الاستقبال ومنصات العرض."
+    },
+    "images": [
+      "projects/bureaux-atlantique-01.webp",
+      "projects/bureaux-atlantique-02.webp",
+      "projects/bureaux-atlantique-03.webp",
+      "projects/bureaux-atlantique-04.webp",
+      "projects/bureaux-atlantique-05.webp",
+      "projects/bureaux-atlantique-06.webp",
+      "projects/bureaux-atlantique-07.webp",
+      "projects/bureaux-atlantique-08.webp",
+      "projects/bureaux-atlantique-09.webp",
+      "projects/bureaux-atlantique-10.webp",
+      "projects/bureaux-atlantique-11.webp",
+      "projects/bureaux-atlantique-12.webp"
+    ]
+  },
+  {
     "id": "p59",
     "category": "showroom",
     "badge": {
