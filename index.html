@@ -333,7 +333,13 @@
     .visitCounter strong{color:var(--text); font-weight:750}
 
     .lbBody{position:relative; background:rgba(0,0,0,.25); display:flex; align-items:center; justify-content:center; aspect-ratio:16/9; overflow:hidden}
-    .lbBody, .modalImg{touch-action: pan-y;}
+    .modalImg{touch-action:pan-y}
+    .lbBody{touch-action:none}
+    .lbBody img{cursor:zoom-in; user-select:none; -webkit-user-select:none}
+    .lbBody.isZoomed img{cursor:grab}
+    .lbBody.isZoomed img:active{cursor:grabbing}
+    .lbBody .lbNav{z-index:1}
+    .lbTools{display:flex; gap:6px; align-items:center; flex:none}
     .lbBody img{width:100%; height:100%; object-fit:contain; display:block}
     .lbNav{position:absolute; top:50%; transform:translate3d(var(--mag-x, 0px), calc(-50% + var(--mag-y, 0px)), 0) scale(var(--mag-scale, 1)); width:44px; height:44px; border-radius:16px; border:1px solid var(--line); background:linear-gradient(135deg, rgba(124,92,255,.28), rgba(33,212,167,.12)); color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow); backdrop-filter: blur(8px); user-select:none; transition:transform .28s cubic-bezier(.22,1,.36,1), filter .2s ease}
     #lb_prev{left:14px}
@@ -1009,7 +1015,11 @@
     <div class="modal" role="dialog" aria-modal="true" aria-label="Project images" style="width:min(1100px, 100%);">
       <div class="modalTop">
         <b id="lb_title">Image</b>
-        <button class="x" id="lb_close" type="button">✕</button>
+        <div class="lbTools">
+          <button class="x" id="lb_zoom_out" type="button" aria-label="Zoom out">−</button>
+          <button class="x" id="lb_zoom_in" type="button" aria-label="Zoom in">+</button>
+          <button class="x" id="lb_close" type="button">✕</button>
+        </div>
       </div>
       <div class="lbBody">
         <button class="lbNav" id="lb_prev" type="button" aria-label="Previous">‹</button>
@@ -2323,6 +2333,120 @@
     const lbPrev = $("lb_prev");
     const lbNext = $("lb_next");
     let lbSwipeBound = false;
+    const lbStage = lbImg.closest('.lbBody');
+    const lbZoomIn = $("lb_zoom_in"), lbZoomOut = $("lb_zoom_out");
+    const lbZoom = { scale:1, x:0, y:0 };
+    const lbMaxZoom = 4;
+    let lbGesture = null;
+    const lbClamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+
+    function paintLbZoom(){
+      const {clientWidth:w, clientHeight:h} = lbStage;
+      if (lbZoom.scale > 1 && w && h){
+        const iw = lbImg.naturalWidth || w, ih = lbImg.naturalHeight || h;
+        const fit = Math.min(w / iw, h / ih);
+        const mx = Math.max(0, (iw * fit * lbZoom.scale - w) / 2);
+        const my = Math.max(0, (ih * fit * lbZoom.scale - h) / 2);
+        lbZoom.x = lbClamp(lbZoom.x, -mx, mx);
+        lbZoom.y = lbClamp(lbZoom.y, -my, my);
+        lbImg.style.transform = 'translate(' + lbZoom.x + 'px,' + lbZoom.y + 'px) scale(' + lbZoom.scale + ')';
+      } else {
+        lbZoom.x = lbZoom.y = 0;
+        lbImg.style.removeProperty('transform');
+      }
+      lbStage.classList.toggle('isZoomed', lbZoom.scale > 1);
+      lbZoomIn.setAttribute('aria-disabled', String(lbZoom.scale >= lbMaxZoom));
+      lbZoomOut.setAttribute('aria-disabled', String(lbZoom.scale <= 1));
+    }
+
+    function resetLbZoom(){
+      lbGesture = null;
+      lbZoom.scale = 1;
+      paintLbZoom();
+    }
+
+    function lbPoint(clientX, clientY){
+      const r = lbStage.getBoundingClientRect();
+      return {x:clientX - r.left - r.width/2, y:clientY - r.top - r.height/2};
+    }
+
+    function setLbZoom(scale, point = {x:0,y:0}){
+      const next = lbClamp(scale, 1, lbMaxZoom);
+      const ratio = next / lbZoom.scale;
+      lbZoom.x = point.x + (lbZoom.x - point.x) * ratio;
+      lbZoom.y = point.y + (lbZoom.y - point.y) * ratio;
+      lbZoom.scale = next;
+      paintLbZoom();
+    }
+    lbZoomIn.onclick = () => setLbZoom(lbZoom.scale * 1.4);
+    lbZoomOut.onclick = () => setLbZoom(lbZoom.scale / 1.4);
+    lbImg.addEventListener('load', paintLbZoom);
+    window.addEventListener('resize', () => { if (lbZoom.scale > 1) paintLbZoom(); });
+
+    lbStage.addEventListener('wheel', e => {
+      if (!e.deltaY || e.target.closest('button')) return;
+      e.preventDefault();
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? lbStage.clientHeight : 1);
+      setLbZoom(lbZoom.scale * Math.exp(-lbClamp(dy, -160, 160) * 0.004), lbPoint(e.clientX, e.clientY));
+    }, {passive:false});
+    lbImg.addEventListener('dblclick', e => {
+      setLbZoom(lbZoom.scale > 1 ? 1 : 2, lbPoint(e.clientX, e.clientY));
+    });
+    lbStage.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch' || e.button !== 0 || lbZoom.scale <= 1 || e.target.closest('button')) return;
+      lbGesture = {type:'pointer', id:e.pointerId, x:e.clientX, y:e.clientY};
+      lbStage.setPointerCapture(e.pointerId);
+    });
+    lbStage.addEventListener('pointermove', e => {
+      const g = lbGesture;
+      if (g?.type !== 'pointer' || g.id !== e.pointerId) return;
+      lbZoom.x += e.clientX - g.x;
+      lbZoom.y += e.clientY - g.y;
+      g.x = e.clientX; g.y = e.clientY;
+      paintLbZoom();
+    });
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']){
+      lbStage.addEventListener(event, e => {
+        if (lbGesture?.type === 'pointer' && lbGesture.id === e.pointerId) lbGesture = null;
+      });
+    }
+
+    function lbPinch(a,b){
+      return {center:lbPoint((a.clientX+b.clientX)/2, (a.clientY+b.clientY)/2),
+              distance:Math.max(1, Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY))};
+    }
+    function startLbTouch(touches){
+      lbGesture = null;
+      if (touches.length === 2){
+        const p = lbPinch(touches[0],touches[1]);
+        lbGesture = {type:'pinch', distance:p.distance, scale:lbZoom.scale,
+          imageX:(p.center.x-lbZoom.x)/lbZoom.scale, imageY:(p.center.y-lbZoom.y)/lbZoom.scale};
+      } else if (touches.length === 1 && lbZoom.scale > 1){
+        const t = touches[0];
+        lbGesture = {type:'pan', x:t.clientX, y:t.clientY};
+      }
+    }
+    lbStage.addEventListener('touchstart', e => {
+      if (!e.target.closest('button')) startLbTouch(e.touches);
+    }, {passive:true});
+    lbStage.addEventListener('touchmove', e => {
+      const g = lbGesture;
+      if (g?.type === 'pinch' && e.touches.length === 2){
+        const p = lbPinch(e.touches[0],e.touches[1]);
+        lbZoom.scale = lbClamp(g.scale * p.distance/g.distance, 1, lbMaxZoom);
+        lbZoom.x = p.center.x - g.imageX * lbZoom.scale;
+        lbZoom.y = p.center.y - g.imageY * lbZoom.scale;
+      } else if (g?.type === 'pan' && e.touches.length === 1){
+        const t = e.touches[0];
+        lbZoom.x += t.clientX-g.x;
+        lbZoom.y += t.clientY-g.y;
+        g.x = t.clientX; g.y = t.clientY;
+      } else return;
+      if (e.cancelable) e.preventDefault();
+      paintLbZoom();
+    }, {passive:false});
+    lbStage.addEventListener('touchend', e => { if (lbGesture) startLbTouch(e.touches); }, {passive:true});
+    lbStage.addEventListener('touchcancel', () => { lbGesture = null; }, {passive:true});
 
     function bindLightboxSwipe(){
       if (lbSwipeBound) return;
@@ -2332,7 +2456,7 @@
         if (getProjectImages(currentProject).length < 2) return;
         if (step < 0) openLightbox._prev?.();
         else openLightbox._next?.();
-      }, null, () => warmGalleryNeighbors(getProjectImages(currentProject), currentIndex), '.lbNav, .lbDots, .lbDot', () => getProjectImages(currentProject).length > 1);
+      }, null, () => warmGalleryNeighbors(getProjectImages(currentProject), currentIndex), '.lbNav, .lbDots, .lbDot', () => lbZoom.scale === 1 && getProjectImages(currentProject).length > 1);
       lbSwipeBound = true;
     }
 
@@ -2355,6 +2479,12 @@
       lbTitle.textContent = p ? (p.title[state.lang] || "Image") : "Image";
 
       function render(){
+        resetLbZoom();
+        const labels = {fr:['Dézoomer','Zoomer'], en:['Zoom out','Zoom in'], ar:['تصغير الصورة','تكبير الصورة']}[state.lang];
+        if (labels){
+          lbZoomOut.setAttribute('aria-label', labels[0]); lbZoomOut.title = labels[0];
+          lbZoomIn.setAttribute('aria-label', labels[1]); lbZoomIn.title = labels[1];
+        }
         const src = imgs[currentIndex];
         lbImg.src = assetUrl(src);
         warmGalleryNeighbors(imgs, currentIndex);
@@ -2395,6 +2525,7 @@
     }
 
     function closeLightbox(){
+      resetLbZoom();
       lightbox.setAttribute("aria-hidden", "true");
       if (overlay.getAttribute("aria-hidden") === "false") document.body.style.overflow = "hidden";
       else document.body.style.overflow = "";
