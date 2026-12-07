@@ -761,7 +761,8 @@
             <p id="t_projects_sub">Cliquez sur un projet pour voir les détails.</p>
           </div>
           <div class="filters" role="group" aria-label="Filtres">
-            <button class="chip" data-filter="all" aria-pressed="true" id="t_filter_all">Tous</button>
+            <button class="chip" data-filter="featured" aria-pressed="true" aria-controls="projGrid" id="t_filter_featured">À la une</button>
+            <button class="chip" data-filter="all" aria-pressed="false" aria-controls="projGrid" id="t_filter_all">Voir tous les projets</button>
             <button class="chip" data-filter="office" aria-pressed="false" id="t_filter_office">Bureaux</button>
             <button class="chip" data-filter="showroom" aria-pressed="false" id="t_filter_showroom">Showroom</button>
             <button class="chip" data-filter="education" aria-pressed="false" id="t_filter_education">Éducation</button>
@@ -1579,7 +1580,7 @@
     let projects = [];
 
     async function loadProjects(){
-      const r = await fetch("Data/projects.json", { cache: "no-store" });
+      const r = await fetch("Data/projects.json", { cache: "no-cache" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const data = await r.json();
       const raw = Array.isArray(data) ? data : [];
@@ -1646,7 +1647,8 @@
         nav_feedback: "Avis",
         feedback_title: "Avis clients",
         feedback_sub: "Quelques retours sur la qualité, la rapidité et la communication.",
-        filter_all: "Tous",
+        filter_featured: "À la une",
+        filter_all: "Voir tous les projets",
         filter_office: "Bureaux",
         filter_showroom: "Showroom",
         filter_education: "Éducation",
@@ -1740,7 +1742,8 @@
         nav_feedback: "Feedback",
         feedback_title: "Client feedback",
         feedback_sub: "A few notes about quality, speed, and communication.",
-        filter_all: "All",
+        filter_featured: "Featured",
+        filter_all: "View all",
         filter_office: "Office",
         filter_showroom: "Showroom",
         filter_education: "Education",
@@ -1834,7 +1837,8 @@
         nav_feedback: "آراء العملاء",
         feedback_title: "آراء العملاء",
         feedback_sub: "بعض الانطباعات حول الجودة والسرعة والتواصل.",
-        filter_all: "الكل",
+        filter_featured: "مختارات",
+        filter_all: "عرض كل المشاريع",
         filter_office: "مكاتب",
         filter_showroom: "صالة عرض",
         filter_education: "تعليم",
@@ -1898,7 +1902,8 @@
       }
     };
 
-    const state = { lang: "fr", filter: "all" };
+    const state = { lang: "fr", filter: "featured" };
+    const FEATURED_PROJECT_IDS = ["p58", "p57", "p55", "p11", "p2", "p5"];
     const cvByLang = {
       fr: "https://drive.google.com/file/d/1cNE65ty-cvHjf1oJyfv7YaSWskJlfiX1/view?usp=sharing",
       en: "https://drive.google.com/file/d/1VfrXdIKTyP2bP971htPQSBLOxB6ulrXy/view?usp=sharing",
@@ -1971,6 +1976,7 @@
       setText("t_projects_sub", t.projects_sub);
       setText("t_feedback_title", t.feedback_title);
       setText("t_feedback_sub", t.feedback_sub);
+      setText("t_filter_featured", t.filter_featured);
       setText("t_filter_all", t.filter_all);
       setText("t_filter_office", t.filter_office);
       setText("t_filter_showroom", t.filter_showroom);
@@ -2185,10 +2191,17 @@
       if (!grid) return;
       grid.innerHTML = "";
 
-      const filtered = projects.filter(p => {
-        const c = String(p?.category || "").trim().toLowerCase();
-        return state.filter === "all" ? true : c === state.filter;
-      });
+      let filtered;
+      if (state.filter === "featured"){
+        const byId = new Map(projects.map(p => [p.id, p]));
+        filtered = FEATURED_PROJECT_IDS.map(id => byId.get(id)).filter(Boolean);
+        if (filtered.length < FEATURED_PROJECT_IDS.length){
+          const included = new Set(filtered.map(p => p.id));
+          filtered.push(...projects.filter(p => !included.has(p.id)).slice(0, FEATURED_PROJECT_IDS.length - filtered.length));
+        }
+      } else {
+        filtered = state.filter === "all" ? projects : projects.filter(p => p.category === state.filter);
+      }
 
       if (!filtered.length){
         const empty = document.createElement("div");
@@ -2284,20 +2297,6 @@
 
       setupSequentialLazyImages(grid, { eagerCount: 3 });
       initCursorField.refreshMagnetics?.(grid);
-    }
-
-    function showPreloadOnce(){
-      const milPreload = $("milPreloader");
-      if (!milPreload) return;
-
-      const hide = () => {
-        milPreload.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-      };
-
-      milPreload.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      setTimeout(hide, 6400);
     }
 
     document.querySelectorAll(".chip").forEach(chip => {
@@ -2741,7 +2740,6 @@
       catch(_){ projects = []; }
       applyLang("fr");
       rewriteRelativeImgSrc();
-      showPreloadOnce();
     })();
   </script>
 </body>
