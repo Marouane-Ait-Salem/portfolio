@@ -1,5 +1,54 @@
 [
   {
+    "id": "p59",
+    "category": "showroom",
+    "badge": {
+      "fr": "Showroom",
+      "en": "Showroom",
+      "ar": "صالة عرض"
+    },
+    "title": {
+      "fr": "Showroom de luminaires & décoration",
+      "en": "Lighting & décor showroom",
+      "ar": "صالة عرض للإضاءة والديكور"
+    },
+    "short": {
+      "fr": "Lustres sculpturaux, niches rétroéclairées et présentoirs en bois dans un showroom contemporain.",
+      "en": "Sculptural chandeliers, backlit niches and timber displays in a contemporary showroom.",
+      "ar": "ثريات بتصاميم نحتية، ونيشات مضاءة، ووحدات عرض خشبية في صالة عرض معاصرة."
+    },
+    "type": {
+      "fr": "Showroom",
+      "en": "Showroom",
+      "ar": "صالة عرض"
+    },
+    "role": {
+      "fr": "Visualisation 3D",
+      "en": "3D visualization",
+      "ar": "تصوير معماري ثلاثي الأبعاد"
+    },
+    "tools": "—",
+    "tags": [
+      "Showroom",
+      "Lighting",
+      "Interior Design",
+      "Rendu 3D"
+    ],
+    "desc": {
+      "fr": "Ce showroom présente des luminaires, du mobilier et des objets décoratifs. Les lustres suspendus marquent les zones de mise en scène, tandis que les niches aux formes organiques et les étagères en bois éclairées mettent en valeur les collections. Les surfaces claires et les touches de laiton reflètent la lumière chaude et relient les différents espaces.",
+      "en": "This showroom displays lighting, furniture and decorative objects. Suspended chandeliers define the display areas, while softly lit organic niches and timber shelving highlight the collections. Pale surfaces and brass accents reflect the warm light and tie the spaces together.",
+      "ar": "تعرض هذه الصالة وحدات إنارة وأثاثاً وقطع ديكور. تحدد الثريات المعلّقة مناطق العرض، فيما تبرز النيشات العضوية والرفوف الخشبية المضاءة تفاصيل المجموعات. وتعكس الأسطح الفاتحة واللمسات النحاسية الضوء الدافئ وتربط أجزاء الصالة."
+    },
+    "images": [
+      "projects/showroom-luminaires-1.webp",
+      "projects/showroom-luminaires-2.webp",
+      "projects/showroom-luminaires-3.webp",
+      "projects/showroom-luminaires-4.webp",
+      "projects/showroom-luminaires-5.webp",
+      "projects/showroom-luminaires-6.webp"
+    ]
+  },
+  {
     "id": "p58",
     "category": "residential",
     "badge": {
