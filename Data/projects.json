@@ -1,5 +1,152 @@
 [
   {
+    "id": "p63",
+    "category": "residential",
+    "badge": {
+      "fr": "Résidentiel",
+      "en": "Residential",
+      "ar": "سكني"
+    },
+    "title": {
+      "fr": "Chambre néoclassique aux tons naturels",
+      "en": "Neoclassical bedroom in natural tones",
+      "ar": "غرفة نوم نيوكلاسيكية بألوان طبيعية"
+    },
+    "short": {
+      "fr": "Bois chaleureux, moulures délicates et textiles floraux pour une chambre douce et raffinée.",
+      "en": "Warm wood, delicate mouldings and floral textiles for a soft and refined bedroom.",
+      "ar": "خشب دافئ وزخارف جدارية رقيقة وأقمشة بنقوش زهرية لغرفة نوم هادئة وراقية."
+    },
+    "type": {
+      "fr": "Chambre résidentielle",
+      "en": "Residential bedroom",
+      "ar": "غرفة نوم سكنية"
+    },
+    "role": {
+      "fr": "Visualisation 3D",
+      "en": "3D visualization",
+      "ar": "تصوير معماري ثلاثي الأبعاد"
+    },
+    "tools": "—",
+    "tags": [
+      "Chambre",
+      "Néoclassique",
+      "Bois",
+      "Rendu 3D"
+    ],
+    "desc": {
+      "fr": "Une chambre néoclassique alliant une palette de beige, taupe et brun à des moulures fines et une rosace de plafond. Le lit rembourré, la coiffeuse et les rangements en bois composent un ensemble chaleureux. Les textiles à motifs floraux, le lustre à globes et les rideaux apportent douceur, lumière et caractère.",
+      "en": "A neoclassical bedroom combining beige, taupe and brown with delicate wall mouldings and a decorative ceiling rose. An upholstered bed, dressing table and timber storage create a warm composition, complemented by floral textiles, a globe chandelier and layered curtains.",
+      "ar": "غرفة نوم بأسلوب نيوكلاسيكي تجمع درجات البيج والتوب والبني مع زخارف جدارية وسقفية رقيقة. يشكل السرير المنجد وطاولة الزينة والخزائن الخشبية فضاءً دافئًا، وتضفي الأقمشة الزهرية والثريا ذات الكرات المضيئة والستائر نعومة وشخصية."
+    },
+    "images": [
+      "projects/chambre-neoclassique-01.webp",
+      "projects/chambre-neoclassique-02.webp",
+      "projects/chambre-neoclassique-03.webp"
+    ]
+  },
+  {
+    "id": "p62",
+    "category": "residential",
+    "badge": {
+      "fr": "Résidentiel",
+      "en": "Residential",
+      "ar": "سكني"
+    },
+    "title": {
+      "fr": "Salle de bain — marbre & finitions dorées",
+      "en": "Bathroom — marble & gold accents",
+      "ar": "حمّام بالرخام واللمسات الذهبية"
+    },
+    "short": {
+      "fr": "Marbre clair veiné, sol sombre, bois et finitions dorées dans une ambiance lumineuse et raffinée.",
+      "en": "Light veined marble, dark flooring, timber and gold accents create a refined, luminous atmosphere.",
+      "ar": "رخام فاتح معرّق وأرضية داكنة وخشب ولمسات ذهبية في أجواء مشرقة وراقية."
+    },
+    "type": {
+      "fr": "Salle de bain résidentielle",
+      "en": "Residential bathroom",
+      "ar": "حمّام سكني"
+    },
+    "role": {
+      "fr": "Visualisation 3D",
+      "en": "3D visualization",
+      "ar": "تصوير معماري ثلاثي الأبعاد"
+    },
+    "tools": "—",
+    "tags": [
+      "Salle de bain",
+      "Marbre",
+      "Laiton",
+      "Rendu 3D"
+    ],
+    "desc": {
+      "fr": "Une salle de bain contemporaine aux contrastes maîtrisés : revêtement mural effet marbre blanc veiné, sol sombre et robinetterie dorée. La baignoire îlot, la douche vitrée, le meuble vasque suspendu en bois et les niches rétroéclairées composent un ensemble élégant et fonctionnel. Les lignes lumineuses verticales du miroir soulignent les matières.",
+      "en": "A contemporary bathroom with balanced contrasts: white veined marble-effect walls, dark flooring and gold-toned fittings. A freestanding bathtub, glass-enclosed shower, floating timber vanity and backlit niches form an elegant, functional composition. Vertical mirror lighting highlights the finishes.",
+      "ar": "حمّام عصري بتناسق بين كسوة الجدران ذات مظهر الرخام الأبيض المعرّق والأرضية الداكنة والتجهيزات الذهبية. يجمع بين حوض استحمام مستقل ودش بزجاج شفاف ووحدة مغسلة خشبية معلقة ورفوف جدارية مضاءة. تبرز الإضاءة العمودية حول المرآة جمال الخامات."
+    },
+    "images": [
+      "projects/sdb-marbre-dore-01.webp",
+      "projects/sdb-marbre-dore-03.webp",
+      "projects/sdb-marbre-dore-02.webp",
+      "projects/sdb-marbre-dore-04.webp",
+      "projects/sdb-marbre-dore-05.webp"
+    ]
+  },
+  {
+    "id": "p61",
+    "category": "residential",
+    "badge": {
+      "fr": "Résidentiel",
+      "en": "Residential",
+      "ar": "سكني"
+    },
+    "title": {
+      "fr": "Espaces de vie — élégance contemporaine & marocaine",
+      "en": "Living spaces — contemporary & Moroccan elegance",
+      "ar": "فضاءات معيشة بأناقة عصرية ولمسة مغربية"
+    },
+    "short": {
+      "fr": "Salons, salle à manger et coin café réunis par le bois chaleureux, les motifs marocains et la lumière naturelle.",
+      "en": "Living rooms, dining area and coffee corner connected by warm timber, Moroccan patterns and natural light.",
+      "ar": "صالات معيشة وغرفة طعام وركن قهوة تجمعها دفء الخشب والزخارف المغربية والإضاءة الطبيعية."
+    },
+    "type": {
+      "fr": "Intérieur résidentiel",
+      "en": "Residential interior",
+      "ar": "تصميم داخلي سكني"
+    },
+    "role": {
+      "fr": "Visualisation 3D",
+      "en": "3D visualization",
+      "ar": "تصوير معماري ثلاثي الأبعاد"
+    },
+    "tools": "—",
+    "tags": [
+      "Salon marocain",
+      "Salon moderne",
+      "Salle à manger",
+      "Bois",
+      "Rendu 3D"
+    ],
+    "desc": {
+      "fr": "Un ensemble résidentiel qui associe un salon marocain revisité à des espaces de réception contemporains. Les boiseries ajourées, les plafonds ornés et les lignes LED dialoguent avec des formes courbes et des matières naturelles. Une séparation TV, une salle à manger ouverte, un coin café aux vitrines éclairées et un escalier vitré structurent l'espace dans une palette de bois, de beige et de pierre.",
+      "en": "A residential interior pairing a reimagined Moroccan salon with contemporary reception spaces. Openwork timber screens, decorative ceilings and integrated LED lighting complement curved forms and natural materials. A TV partition, open dining area, illuminated coffee corner and glass-balustrade staircase organize the space in a palette of timber, beige and stone.",
+      "ar": "فضاء سكني يجمع الصالون المغربي بروح متجددة مع صالات استقبال عصرية. تتناغم الفواصل الخشبية المزخرفة والأسقف الفنية والإضاءة المدمجة مع الخطوط المنحنية والخامات الطبيعية. ينظم فاصل التلفاز وغرفة الطعام المفتوحة وركن القهوة المضاء والدرج بدرابزين زجاجي الفضاء بألوان الخشب والبيج والحجر."
+    },
+    "images": [
+      "projects/espaces-vie-marocain-09.webp",
+      "projects/espaces-vie-marocain-03.webp",
+      "projects/espaces-vie-marocain-07.webp",
+      "projects/espaces-vie-marocain-02.webp",
+      "projects/espaces-vie-marocain-06.webp",
+      "projects/espaces-vie-marocain-05.webp",
+      "projects/espaces-vie-marocain-01.webp",
+      "projects/espaces-vie-marocain-04.webp",
+      "projects/espaces-vie-marocain-08.webp"
+    ]
+  },
+  {
     "id": "p60",
     "category": "showroom",
     "badge": {
