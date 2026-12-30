@@ -1,5 +1,51 @@
 [
   {
+    "id": "p64",
+    "category": "commercial",
+    "badge": {
+      "fr": "Commercial",
+      "en": "Commercial",
+      "ar": "تجاري"
+    },
+    "title": {
+      "fr": "Restaurant contemporain aux nuances terracotta",
+      "en": "Contemporary restaurant in terracotta tones",
+      "ar": "مطعم عصري بدرجات التيراكوتا"
+    },
+    "short": {
+      "fr": "Une ambiance chaleureuse, des volumes sculpturaux et un éclairage indirect dans un espace de restauration contemporain.",
+      "en": "Warm tones, sculptural forms and indirect lighting in a contemporary dining space.",
+      "ar": "أجواء دافئة وأشكال نحتية وإضاءة غير مباشرة في فضاء مطعم عصري."
+    },
+    "type": {
+      "fr": "Restaurant",
+      "en": "Restaurant",
+      "ar": "مطعم"
+    },
+    "role": {
+      "fr": "Visualisation 3D",
+      "en": "3D visualization",
+      "ar": "تصوير معماري ثلاثي الأبعاد"
+    },
+    "tools": "—",
+    "tags": [
+      "Restaurant",
+      "Terracotta",
+      "Éclairage",
+      "Rendu 3D"
+    ],
+    "desc": {
+      "fr": "Une visualisation 3D d’un restaurant contemporain, où les nuances terracotta, les surfaces minérales claires et les boiseries créent une atmosphère chaleureuse. Les luminaires circulaires, les niches décoratives rétroéclairées et l’escalier aux marches lumineuses structurent la composition. Les silhouettes dessinées mettent en scène les usages et l’expérience des convives.",
+      "en": "A 3D visualization of a contemporary restaurant where terracotta tones, light mineral surfaces and timber create a warm atmosphere. Circular lighting, backlit display niches and illuminated stair treads structure the composition. Drawn silhouettes illustrate how guests and staff use the space.",
+      "ar": "تصوير معماري ثلاثي الأبعاد لمطعم عصري يجمع درجات التيراكوتا والأسطح الحجرية الفاتحة والخشب في أجواء دافئة. تنظّم وحدات الإضاءة الدائرية والتجاويف الزخرفية المضيئة ودرجات السلم المضيئة التكوين، بينما توضح الشخصيات المرسومة استخدام الفضاء وتجربة الزوار."
+    },
+    "images": [
+      "projects/restaurant-terracotta-03.webp",
+      "projects/restaurant-terracotta-01.webp",
+      "projects/restaurant-terracotta-02.webp"
+    ]
+  },
+  {
     "id": "p63",
     "category": "residential",
     "badge": {
